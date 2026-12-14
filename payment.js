@@ -7,21 +7,17 @@ const params = new URLSearchParams(location.search);
 const planName = Object.hasOwn(plans, params.get('plan')) ? params.get('plan') : 'Комфорт';
 const yearly = params.get('billing') === 'year';
 const plan = plans[planName];
+// Учитываем именно переход с кнопки тарифа, а не прямое открытие URL.
 let selection = null;
 try {
   selection = JSON.parse(sessionStorage.getItem('liniyaSelection') || 'null');
   sessionStorage.removeItem('liniyaSelection');
-} catch (_) {}
-
-const cameFromTariffs = selection &&
-  selection.plan === planName &&
+} catch (_) { /* Хранилище может быть отключено браузером. */ }
+const cameFromTariffs = selection && selection.plan === planName &&
   selection.billing === (yearly ? 'year' : 'month') &&
   Date.now() - selection.at < 10 * 60 * 1000;
-
 if (cameFromTariffs && typeof window.ym === 'function') {
-  if (planName === 'Комфорт') {
-    window.ym(114935294, 'reachGoal', 'comfort_checkout');
-  }
+  if (yearly) window.ym(114935294, 'reachGoal', 'annual_checkout');
 }
 document.querySelector('#selectedPlan').textContent = planName;
 document.querySelector('#selectedSpeed').textContent = `${plan.speed} Мбит/с`;
