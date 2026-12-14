@@ -14,6 +14,7 @@ document.querySelector('#selectedPrice').textContent = yearly ? `${Math.round(pl
 document.querySelector('#orderForm').addEventListener('submit', event => {
   event.preventDefault();
   document.querySelector('#orderResult').textContent = 'Демонстрация завершена. Заявка не отправлена, оплата не списана.';
+  if (typeof window.ym === 'function') window.ym(114935294, 'reachGoal', 'demo_checkout_complete');
 });
 const menu = document.querySelector('.menu-toggle');
 menu.addEventListener('click', () => {
