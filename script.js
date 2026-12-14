@@ -11,6 +11,13 @@ toggle.addEventListener('click', () => {
 document.querySelectorAll('.tariff-button').forEach(button => button.addEventListener('click', () => {
   const plan = button.dataset.plan;
   const billing = toggle.getAttribute('aria-checked') === 'true' ? 'year' : 'month';
+  try {
+  sessionStorage.setItem('liniyaSelection', JSON.stringify({
+    plan,
+    billing,
+    at: Date.now()
+  }));
+} catch (_) {}
   location.href = `payment.html?plan=${encodeURIComponent(plan)}&billing=${billing}`;
 }));
 const menu = document.querySelector('.menu-toggle');
