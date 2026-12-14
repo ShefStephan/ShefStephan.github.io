@@ -1,0 +1,28 @@
+const plans = {
+  'Старт': { speed: 100, price: 490 },
+  'Комфорт': { speed: 500, price: 690 },
+  'Максимум': { speed: 1000, price: 990 }
+};
+const params = new URLSearchParams(location.search);
+const planName = Object.hasOwn(plans, params.get('plan')) ? params.get('plan') : 'Комфорт';
+const yearly = params.get('billing') === 'year';
+const plan = plans[planName];
+document.querySelector('#selectedPlan').textContent = planName;
+document.querySelector('#selectedSpeed').textContent = `${plan.speed} Мбит/с`;
+document.querySelector('#selectedBilling').textContent = yearly ? 'За год (скидка 15%)' : 'За месяц';
+document.querySelector('#selectedPrice').textContent = yearly ? `${Math.round(plan.price * 0.85) * 12} ₽/год` : `${plan.price} ₽/мес.`;
+document.querySelector('#orderForm').addEventListener('submit', event => {
+  event.preventDefault();
+  document.querySelector('#orderResult').textContent = 'Демонстрация завершена. Заявка не отправлена, оплата не списана.';
+});
+const menu = document.querySelector('.menu-toggle');
+menu.addEventListener('click', () => {
+  const open = menu.getAttribute('aria-expanded') !== 'true';
+  menu.setAttribute('aria-expanded', String(open));
+  document.querySelector('.header nav').classList.toggle('open', open);
+});
+document.querySelectorAll('.header nav a').forEach(link => link.addEventListener('click', () => {
+  document.querySelector('.header nav').classList.remove('open');
+  menu.setAttribute('aria-expanded', 'false');
+}));
+document.querySelector('#year').textContent = new Date().getFullYear();

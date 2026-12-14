@@ -9,15 +9,10 @@ toggle.addEventListener('click', () => {
   });
 });
 document.querySelectorAll('.tariff-button').forEach(button => button.addEventListener('click', () => {
-  document.querySelector('#coverage').scrollIntoView({ behavior: 'smooth' });
-  document.querySelector('#address').focus({ preventScroll: true });
-  document.querySelector('#addressResult').textContent = `Вы выбрали тариф «${button.dataset.plan}». Введите адрес для демонстрации проверки.`;
+  const plan = button.dataset.plan;
+  const billing = toggle.getAttribute('aria-checked') === 'true' ? 'year' : 'month';
+  location.href = `payment.html?plan=${encodeURIComponent(plan)}&billing=${billing}`;
 }));
-document.querySelector('#addressForm').addEventListener('submit', event => {
-  event.preventDefault();
-  const address = document.querySelector('#address').value.trim();
-  document.querySelector('#addressResult').textContent = address.length < 5 ? 'Введите адрес подробнее.' : `Адрес «${address}» получен. Это демонстрация интерфейса — доступность подключения не проверяется.`;
-});
 const menu = document.querySelector('.menu-toggle');
 menu.addEventListener('click', () => {
   const open = menu.getAttribute('aria-expanded') !== 'true';
